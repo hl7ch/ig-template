@@ -56,6 +56,9 @@ analytics:
     tagId: G-ED8VLFMEVY
 ```
 
+`tagId` must be a Google Analytics id (`G-` followed by upper case letters and digits). Any other id, such as a Google Tag
+Manager container (`GTM-...`), is ignored and no analytics are added.
+
 ## CSS adjustments
 
 ```yaml
