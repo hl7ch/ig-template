@@ -6,14 +6,10 @@
 {% endif %}{% endif %}{% endif %}
 
 {% if site.data.features.analytics.active %}{% comment %}
-  tagId comes from the IG (input/data/features.yml): it is URL-encoded in the URL, and the inline script reads it from
-  an escaped data- attribute instead of having it pasted into the script (AUTHOR-RULES.md rule 14).
-{% endcomment %}{% assign chTagId = site.data.features.analytics.tagId | append: "" | strip %}{% if chTagId != "" %}
+  tagId comes from the IG (input/data/features.yml): only a Google Analytics (G-) id is used, because a Google Tag
+  Manager (GTM-) container runs whatever JavaScript its owner sets up (AUTHOR-RULES.md rule 16). It is URL-encoded in
+  the URL, and ch-analytics.js reads it from its escaped data- attribute: no inline script (rules 14 and 15).
+{% endcomment %}{% assign chTagId = site.data.features.analytics.tagId | append: "" | strip %}{% assign chTagStart = chTagId | slice: 0, 2 %}{% assign chTagRest = chTagId | slice: 2, 100 %}{% assign chTagChars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ" | split: "" %}{% for chTagChar in chTagChars %}{% assign chTagRest = chTagRest | remove: chTagChar %}{% endfor %}{% if chTagStart == "G-" and chTagRest == "" and chTagId.size > 2 %}
 <script async src="https://www.googletagmanager.com/gtag/js?id={{chTagId | url_encode}}"></script>
-<script data-tag-id="{{chTagId | escape}}">
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', document.currentScript.dataset.tagId);
-</script>
+<script src="{{site.data.info.assets | escape}}assets/js/ch-analytics.js" data-tag-id="{{chTagId | escape}}"></script>
 {% endif %}{% endif %}
