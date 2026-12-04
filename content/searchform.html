@@ -1,8 +1,13 @@
-<!DOCTYPE HTML>
+---
+---
+{% comment %}
+  A Jekyll page, so that the IG title and site are escaped here (AUTHOR-RULES.md rule 14). Don't use the title and url
+  placeholders the publisher replaces in searchform.html: it pastes the values in unescaped, and only in the root folder.
+{% endcomment %}{% assign lang = page.path | split: "/" | first %}{% assign igTitle = site.data.fhir.ig.titlelang[lang] | default: site.data.fhir.ig.title %}{% assign searchSite = site.data.fhir.canonical | remove_first: "https://" | remove_first: "http://" %}<!DOCTYPE HTML>
 <html lang="en">
 <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Search {{title}}</title>
+    <title>Search {{igTitle | escape_once}}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <style>
         body {
@@ -88,22 +93,22 @@
 <body>
 
 <div id="main">
-    <h2>Search {{title}}</h2>
+    <h2>Search {{igTitle | escape_once}}</h2>
 
     <form method="get" id="searchForm">
         <div class="input_wrapper">
             <svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" viewBox="0 0 512 512">
                 <path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/>
             </svg>
-            <input type="text" name="q" placeholder="Search {{title}}"/>
+            <input type="text" name="q" placeholder="Search {{igTitle | escape_once}}"/>
         </div>
 
         <div class="button_wrapper">
-            <button type="submit" name="sitesearch" value="{{url}}"
+            <button type="submit" name="sitesearch" value="{{searchSite | escape}}"
                     formaction="https://www.google.com/search">
                 <img src="https://icons.duckduckgo.com/ip3/www.google.com.ico" alt="Icon"/> Google
             </button>
-            <button type="submit" name="sites" value="{{url}}"
+            <button type="submit" name="sites" value="{{searchSite | escape}}"
                     formaction="https://duckduckgo.com">
                 <img src="https://icons.duckduckgo.com/ip3/duckduckgo.com.ico" alt="Icon"/> DuckDuckGo
             </button>
@@ -123,10 +128,9 @@
     </form>
 
     <p>
-        Note: this search searches the current build of {{title}} ({{url}}).
+        Note: this search searches {{igTitle | escape_once}} ({{searchSite | escape}}).
     </p>
 </div>
-<script type="text/javascript" src="assets/js/searchform.js"> </script>
 
 </body>
 </html>
