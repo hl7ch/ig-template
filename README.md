@@ -34,6 +34,9 @@ feedback:
     formUrl: provide link (see below)
 ```
 
+`formUrl` must be an `https://` (or `http://`) link to the prefilled form (it ends with `?usp=pp_url`), otherwise the
+"Propose a change" link isn't shown.
+
 1. For the form request a copy of the feedback form https://docs.google.com/forms/d/1sdG-LgSlNaSDJ1HHABEVgmk0etXT-qZd-4bh2iBzUps/edit
 2. Don't change the different entries, otherwise they will not be prefilled
 3. In the kebab menu select Apps Script (former Script Editor)
@@ -57,9 +60,10 @@ analytics:
 
 ```yaml
 css:
-    navbar: ffffff
-    hover: ffffff
-    title: ffffff
+    navbar: "ffffff"
+    hover: "ffffff"
+    title: "ffffff"
 ```
 
-you can change the navigation bar color
+you can change the navigation bar color. The values are hex colours without the `#` (3, 4, 6 or 8 hex digits): put them
+in quotes, so that a value like `000000` isn't read as a number. A value that isn't a hex colour is ignored.
