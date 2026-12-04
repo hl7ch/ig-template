@@ -1,28 +1,31 @@
-    <link href="{{site.data.info.assets}}assets/css/hl7.css" rel="stylesheet"/>
-    <link href="{{site.data.info.assets}}assets/css/fhir.css" rel="stylesheet"/>
+    <link href="{{site.data.info.assets | escape}}assets/css/hl7.css" rel="stylesheet"/>
+    <link href="{{site.data.info.assets | escape}}assets/css/fhir.css" rel="stylesheet"/>
 
+    {% comment %}The colours come from the IG (input/data/features.yml): only hex colours are used, see ch-hex-colour.html{% endcomment %}
+    {% capture chNavbarColour %}{% include ch-hex-colour.html value=site.data.features.css.navbar %}{% endcapture %}{% assign chNavbarColour = chNavbarColour | strip %}
+    {% capture chHoverColour %}{% include ch-hex-colour.html value=site.data.features.css.hover %}{% endcapture %}{% assign chHoverColour = chHoverColour | strip %}
+    {% capture chTitleColour %}{% include ch-hex-colour.html value=site.data.features.css.title %}{% endcapture %}{% assign chTitleColour = chTitleColour | strip %}
     <style>
-    {% if site.data.features.css.navbar %}
+    {% if chNavbarColour != "" %}
     .navbar-inverse {
-        background-color: #{{site.data.features.css.navbar}};
-    }   
+        background-color: #{{chNavbarColour}};
+    }
 
     #segment-footer .container {
-      background-color: #{{site.data.features.css.navbar}};
+      background-color: #{{chNavbarColour}};
     }
     {% endif %}
 
-    {% if site.data.features.css.hover %}
+    {% if chHoverColour != "" %}
     .navbar-inverse .navbar-nav li  a:hover {
-      background-color: #{{site.data.features.css.hover}};
+      background-color: #{{chHoverColour}};
     }
     {% endif %}
 
-    {% if site.data.features.css.title %}
+    {% if chTitleColour != "" %}
     #ig-status {
-      color: #{{site.data.features.css.title}};
-    } 
+      color: #{{chTitleColour}};
+    }
     {% endif %}
 
     </style>
- 
