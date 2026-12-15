@@ -31,21 +31,14 @@ In your IG add (or create) to input/data/features.yml the following properties
 ---
 feedback:
     active: true
-    formUrl: provide link (see below)
 ```
 
-`formUrl` must be an `https://` (or `http://`) link to the prefilled form (it ends with `?usp=pp_url`), otherwise the
-"Propose a change" link isn't shown.
-
-1. For the form request a copy of the feedback form https://docs.google.com/forms/d/1sdG-LgSlNaSDJ1HHABEVgmk0etXT-qZd-4bh2iBzUps/edit
-2. Don't change the different entries, otherwise they will not be prefilled
-3. In the kebab menu select Apps Script (former Script Editor)
-4. Adjust handle to GitHub repo organization where the IG lives in
-5. Adjust repo to GitHub repo name of the IG
-6. In Script Editor to the left select Triggers (clock icon)
-7. Add Trigger for Submit Feedback, select Event Type On Form Submit (you need to confirm this with your google account)
-8. Back in the form, copy the link form Send form - link and put it in above field
-
+1. The feedback URL is the same for all IGs: https://fhir.ch/feedback/
+2. The feedback relies on proper configuration in https://github.com/hl7ch/hl7ch.github.io/blob/main/js/load-data.js. 
+   To allow feedback in an IG, that IG shall be defined in load-data.js, and its GitHub repository shall be filled; 
+   otherwise, the feedback form will report an error.
+3. That's it.
+4. If your configuration still includes `feedback.formUrl`, you can remove it (it was for the previous feedback system).
 
 ## Google analytics
 

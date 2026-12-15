@@ -1,9 +1,8 @@
 {% if site.data.features.feedback.active %}{% comment %}
-  formUrl comes from the IG (input/data/features.yml): it is only used if it is an http or https link, and is escaped
-  for the attribute. The values added to it are URL-encoded (AUTHOR-RULES.md rule 14).
-{% endcomment %}{% assign chFormUrl = site.data.features.feedback.formUrl | append: "" | strip %}{% assign chFormScheme = chFormUrl | split: ":" | first | downcase %}{% if chFormUrl contains "://" %}{% if chFormScheme == "https" or chFormScheme == "http" %}{% assign chPageTitle = site.data.pages[localPage].titlelang[include.lang] | default: site.data.pages[localPage].title %}
-| <a style="color: #81BEF7" target="_blank" href="{{chFormUrl | escape}}&amp;entry%2E1353807103={{site.data.fhir.packageId | url_encode}}%23{{site.data.fhir.igVer | url_encode}}%20{{page.url | url_encode}}&amp;entry%2E247644557={{chPageTitle | url_encode}}">Propose a change</a>
-{% endif %}{% endif %}{% endif %}
+  The values added to the form URL are URL-encoded (AUTHOR-RULES.md rule 14).
+{% endcomment %}
+| <a style="color: #81BEF7" target="_blank" href="https://fhir.ch/feedback/?ig={{{site.data.fhir.packageId  | uri_escape }}%23{{site.data.fhir.igVer}}&amp;page={{ page.url | uri_escape }}">Propose a change</a>
+{% endif %}
 
 {% if site.data.features.analytics.active %}{% comment %}
   tagId comes from the IG (input/data/features.yml): only a Google Analytics (G-) id is used, because a Google Tag
