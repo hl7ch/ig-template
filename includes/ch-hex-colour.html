@@ -1,0 +1,5 @@
+{% comment %}
+  Outputs include.value if it is a CSS hex colour without the leading # (3, 4, 6 or 8 hex digits), and nothing otherwise.
+  The value comes from the IG (input/data/features.yml), so it is checked against a strict pattern and never cleaned up
+  (AUTHOR-RULES.md rules 10 and 14).
+{% endcomment %}{% assign chHexValue = include.value | append: "" | strip %}{% assign chHexRest = chHexValue | downcase %}{% assign chHexDigits = "0123456789abcdef" | split: "" %}{% for chHexDigit in chHexDigits %}{% assign chHexRest = chHexRest | remove: chHexDigit %}{% endfor %}{% if chHexRest == "" %}{% if chHexValue.size == 3 or chHexValue.size == 4 or chHexValue.size == 6 or chHexValue.size == 8 %}{{ chHexValue }}{% endif %}{% endif %}

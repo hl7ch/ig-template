@@ -1,13 +1,15 @@
-{% if site.data.features.feedback.active %}
-| <a style="color: #81BEF7" target="_blank" href="{{site.data.features.feedback.formUrl}}&amp;entry%2E1353807103={{{site.data.fhir.packageId  | uri_escape }}%23{{site.data.fhir.igVer}}%20{{ page.url | uri_escape }}&amp;entry%2E247644557={{site.data.pages[page.path].title | uri_escape }}">Propose a change</a>
-{% endif %}
+{% if site.data.features.feedback.active %}{% comment %}
+  formUrl comes from the IG (input/data/features.yml): it is only used if it is an http or https link, and is escaped
+  for the attribute. The values added to it are URL-encoded (AUTHOR-RULES.md rule 14).
+{% endcomment %}{% assign chFormUrl = site.data.features.feedback.formUrl | append: "" | strip %}{% assign chFormScheme = chFormUrl | split: ":" | first | downcase %}{% if chFormUrl contains "://" %}{% if chFormScheme == "https" or chFormScheme == "http" %}{% assign chPageTitle = site.data.pages[localPage].titlelang[include.lang] | default: site.data.pages[localPage].title %}
+| <a style="color: #81BEF7" target="_blank" href="{{chFormUrl | escape}}&amp;entry%2E1353807103={{site.data.fhir.packageId | url_encode}}%23{{site.data.fhir.igVer | url_encode}}%20{{page.url | url_encode}}&amp;entry%2E247644557={{chPageTitle | url_encode}}">Propose a change</a>
+{% endif %}{% endif %}{% endif %}
 
-{% if site.data.features.analytics.active %}
-<script async src="https://www.googletagmanager.com/gtag/js?id={{site.data.features.analytics.tagId | uri_escape}}"></script>
-<script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', '{{site.data.features.analytics.tagId}}');
-</script>
-{% endif %}
+{% if site.data.features.analytics.active %}{% comment %}
+  tagId comes from the IG (input/data/features.yml): only a Google Analytics (G-) id is used, because a Google Tag
+  Manager (GTM-) container runs whatever JavaScript its owner sets up (AUTHOR-RULES.md rule 16). It is URL-encoded in
+  the URL, and ch-analytics.js reads it from its escaped data- attribute: no inline script (rules 14 and 15).
+{% endcomment %}{% assign chTagId = site.data.features.analytics.tagId | append: "" | strip %}{% assign chTagStart = chTagId | slice: 0, 2 %}{% assign chTagRest = chTagId | slice: 2, 100 %}{% assign chTagChars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ" | split: "" %}{% for chTagChar in chTagChars %}{% assign chTagRest = chTagRest | remove: chTagChar %}{% endfor %}{% if chTagStart == "G-" and chTagRest == "" and chTagId.size > 2 %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{chTagId | url_encode}}"></script>
+<script src="{{site.data.info.assets | escape}}assets/js/ch-analytics.js" data-tag-id="{{chTagId | escape}}"></script>
+{% endif %}{% endif %}
