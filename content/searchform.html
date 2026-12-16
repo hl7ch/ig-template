@@ -5,7 +5,7 @@
   placeholders the publisher replaces in searchform.html: it pastes the values in unescaped, and only in the root folder.
 {% endcomment %}{% assign lang = page.path | split: "/" | first %}{% assign igTitle = site.data.fhir.ig.titlelang[lang] | default: site.data.fhir.ig.title %}{% assign searchSite = site.data.fhir.canonical | remove_first: "https://" | remove_first: "http://" %}<!DOCTYPE HTML>
 <html lang="en">
-<head>
+<head>{% comment %}The content security policy, first in the page (on the ci-build and for publication: site.data.fhir.csp; AUTHOR-RULES.md rule 18){% endcomment %}{% if site.data.fhir.csp %}<meta http-equiv="Content-Security-Policy" content="{{site.data.fhir.csp | escape}}"/>{% endif %}
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
     <title>Search {{igTitle | escape_once}}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
